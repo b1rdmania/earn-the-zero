@@ -1,8 +1,8 @@
 # Earn the Zero
 
-A Claude Code skill that audits a plan, roadmap, backlog or repo. It finds what stands between the plan and a 10x faster version, and which checks must exist before you go faster.
+A Claude Code skill that audits a plan, roadmap, backlog or repo for what stands between it and a 10x faster version, and which checks must exist before you go faster.
 
-Based on Addy Osmani's essay [Your Ambition is your Agent's Bottleneck](https://x.com/addyosmani/status/2128026328871952420). The ladder, divide-by-30, the constraint piles, kill dates and IMPOSSIBLE.md are his. Companion to [Higher Power](https://github.com/b1rdmania/higher-power): Higher Power raises the ceiling, this skill finds what stops you once you are there.
+Based on Addy Osmani's essay [Your Ambition is your Agent's Bottleneck](https://x.com/addyosmani/status/2128026328871952420). The ladder, divide-by-30, the constraint piles, kill dates and IMPOSSIBLE.md are his. Companion to [Higher Power](https://github.com/b1rdmania/higher-power), which raises the ceiling on a task. This skill finds what stops you at the new height.
 
 ## Install
 
@@ -12,33 +12,48 @@ git clone https://github.com/b1rdmania/earn-the-zero ~/.claude/skills/earn-the-z
 
 ## Usage
 
-Give Claude Code a plan or a repo and ask:
+Point Claude Code at a plan or a repo:
 
 ```
 earn the zero on this roadmap
 divide by 30
 what's in the way
-what checks do we need
+what checks do we need before we go faster
 ```
 
-The skill reads the real material first: git history, CI, PRs, issues, estimates. It reports only numbers it measured. A threshold it has to propose is labelled "proposed".
+## What it does
 
-## What it writes
+```mermaid
+flowchart TD
+    A[Plan, backlog or repo] -- git log, CI, PRs, issues, estimates --> B[Measure]
+    B --> C[Place code, output and decisions on the 2x / 5x / 10x / 100x ladder]
+    C --> D[Test each metric against past decisions]
+    D --> E[Divide estimates by 30, sort what is in the way into four piles]
+    E --> F[Checks for the next level, tests with kill dates, stop-doing list]
+    F --> G[Signals and IMPOSSIBLE.md seed]
+    G --> H[Fresh start: same goal, today's tools]
+    H -- one page --> I[Audit]
+```
 
-One page, in this order:
+- Measures reverts, PR size, merges before CI finished, self-merges, issue age and decisions waiting on a person
+- Places code, output and decisions on the ladder separately, because they are often at different levels
+- Sorts what is in the way into real constraints, inherited constraints, missing checks and waiting on a person
+- Turns open debates into tests with a keep metric and a kill date
+- Tracks revert rate, shelve rate, output rejection rate, time from evidence to decision and kills on time
+- Seeds an IMPOSSIBLE.md of failed agent tasks to re-run on the next model
+- Compares what exists with what a small team would build today for the same goal
 
-| Section | Content |
-|---|---|
-| Where you are | Code, output and decisions placed on the 2x / 5x / 10x / 100x ladder, each with evidence |
-| Are the checks valid | Each metric tested against past decisions |
-| The /30 plan | Every estimate divided by 30. What is in the way, in four piles: real constraints, inherited constraints, missing checks, waiting on a person |
-| Checks to build first | Only the checks for the next level |
-| Tests, not debates | Open decisions turned into tests, with a keep metric and a kill date |
-| Stop doing | Steps that exist because building used to be slow |
-| Signals | Revert rate, shelve rate, output rejection rate, time from evidence to decision, kills on time |
-| IMPOSSIBLE.md | A seed list of what the agent tried and failed at, to re-run on the next model |
-| Fresh start | What a small team would build today for the same goal, compared with what exists |
+## What it doesn't do
 
-## Licence
+- Does not invent numbers. A measurement it could not take is reported as a gap. A threshold it proposes is labelled "proposed".
+- Does not build the checks. It names them, in order.
+- Not for a single bug, a single file or creative work.
+
+## Requirements
+
+- `git` for repo history
+- `gh`, authenticated, for PR and issue data (optional)
+
+## License
 
 MIT
