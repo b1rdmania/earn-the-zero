@@ -26,7 +26,7 @@ Old estimate: one quarter. Divided by 30: three days.
 | Inherited | Every roadmap item gets a written design doc and a review meeting. | Drop it for items under 200 lines. Prototype instead. |
 | Inherited | "QA needs a week" before each release. | Replace with the check below. |
 | Missing check | No end-to-end test of booking rules against real courier timetables. | Build first. |
-| Waiting on a person | Pricing for the new "same-day" slot (product lead, open 19 days). Blocks 3 roadmap items. | Decide this week, or test it (section 5). |
+| Waiting on a person | Pricing for the new "same-day" slot (product lead, open 19 days). Blocks 3 roadmap items. | Decide this week, or test it (section 6). |
 
 Honest new date: about three weeks. The courier notice (10 days) and the booking-rule check set it, not the building.
 
@@ -38,7 +38,14 @@ For 10x, the next level:
 2. Feature flag per roadmap item, with staged rollout to 5% of shops.
 3. A one-page written spec of a correct booking, agreed before the next rule change.
 
-## 5. Tests, not debates
+## 5. Backlog
+
+| | Easy to verify | Hard to verify |
+|---|---|---|
+| **Low risk** | 5 items: copy fixes, slot-list sorting, CSV export. Batch them this week. | Item 4 (new onboarding emails): 10% of new shops, watch for 2 weeks. |
+| **High risk** | Item 2 (courier API v2): build, review the replay-test results. | Item 1 (same-day pricing): human time. See section 6. |
+
+## 6. Tests, not debates
 
 The same-day pricing debate becomes a test. Show 3 prices to 3 cohorts of shops for 2 weeks.
 
@@ -46,13 +53,13 @@ The same-day pricing debate becomes a test. Show 3 prices to 3 cohorts of shops 
 - Kill date: 2 weeks after launch. Kill by default.
 - Blast radius: flag, 15% of shops, labelled "trial".
 
-## 6. Stop doing
+## 7. Stop doing
 
 - The weekly roadmap meeting for items under 200 lines.
 - The "QA week" before each release, once the booking-rule tests exist.
 - Roadmap item 9 (custom shop themes). Two requests in a year.
 
-## 7. Signals
+## 8. Signals
 
 | Signal | Now | Source |
 |---|---|---|
@@ -63,7 +70,7 @@ The same-day pricing debate becomes a test. Show 3 prices to 3 cohorts of shops 
 | Evidence to decision | median 11 days | issue label history |
 | Experiments killed on time | Gap: no experiments run yet | |
 
-## 8. IMPOSSIBLE.md seed
+## 9. IMPOSSIBLE.md seed
 
 | Task | What failed | Check that failed |
 |---|---|---|
@@ -72,7 +79,7 @@ The same-day pricing debate becomes a test. Show 3 prices to 3 cohorts of shops 
 
 Re-run both on the next model, with the timetable replay test as the check.
 
-## 9. Fresh start
+## 10. Fresh start
 
 Production: a shop books a courier slot in under a minute, and the slot is always one the courier honours.
 
