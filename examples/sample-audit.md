@@ -2,6 +2,11 @@
 
 Invented project and figures. Slotbook is a web app that lets small shops book courier pick-up slots. Team: two engineers with agents, one product lead. Plan: the Q1 roadmap (12 items, estimated at one quarter).
 
+- **Level now:** code at 5x, output and decisions at 2x.
+- **What stops the next zero:** no test of booking rules. 22% of rule changes reach shops wrong.
+- **First check to build:** replay 6 months of courier timetables against every rule change.
+- **Fresh start:** a new team would not build themes. Drop roadmap item 9.
+
 ## 1. Where you are
 
 | Layer | Level | Evidence |
@@ -67,6 +72,8 @@ The same-day pricing debate becomes a test. Show 3 prices to 3 cohorts of shops 
 | Self-merged, no review | 64% | `gh pr list --json mergedBy,reviews` |
 | Merged before CI finished | Gap: not measured | CI logs older than 30 days are deleted |
 | Output rejection | 22% (9 of 40 rule changes) | help desk export |
+| Output bisect | Gap: no stored score per release yet. Add one with the replay test. | |
+| Shelve rate | 4 of 11 flags never turned on (36%) | flag service export |
 | Evidence to decision | median 11 days | issue label history |
 | Experiments killed on time | Gap: no experiments run yet | |
 

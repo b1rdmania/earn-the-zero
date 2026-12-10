@@ -32,7 +32,7 @@ flowchart TD
     E --> F[Checks for the next level, tests with kill dates, stop-doing list]
     F --> G[Signals and IMPOSSIBLE.md seed]
     G --> H[Fresh start: same goal, today's tools]
-    H -- one page --> I[Audit]
+    H -- ranked report --> I[Audit]
 ```
 
 - Measures reverts, PR size, merges before CI finished, self-merges, issue age and decisions waiting on a person
