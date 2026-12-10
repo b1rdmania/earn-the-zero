@@ -40,13 +40,18 @@ flowchart TD
 - Sorts what is in the way into real constraints, inherited constraints, missing checks and waiting on a person
 - Turns open debates into tests with a keep metric and a kill date
 - Tracks revert rate, shelve rate, output rejection rate, time from evidence to decision and kills on time
-- Seeds an IMPOSSIBLE.md of failed agent tasks to re-run on the next model
+- Lists failed agent tasks as an IMPOSSIBLE.md seed, to re-run on the next model
 - Compares what exists with what a small team would build today for the same goal
+
+## Example
+
+[examples/sample-audit.md](examples/sample-audit.md) is a full audit of an invented project.
 
 ## What it doesn't do
 
 - Does not invent numbers. A measurement it could not take is reported as a gap. A threshold it proposes is labelled "proposed".
 - Does not build the checks. It names them, in order.
+- Does not write to the repo. It writes IMPOSSIBLE.md only if you ask.
 - Not for a single bug, a single file or creative work.
 
 ## Requirements
