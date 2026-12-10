@@ -53,7 +53,9 @@ Give the honest date and what sets it. With no estimate, give no date: list what
 
 ## 5. Checks for the next zero
 
-Only the next level. For 5x: CI on every agent branch, a preview per change, small PRs, review from evidence. For 10x: evals, visual and contract tests, flags with staged rollout, written success criteria. For 100x: thresholds and kill dates set first, weekly decisions, kills as routine. Name concrete checks from four layers: **automated rejection** (tests, evals, visual diffs, budgets), **safe exposure** (previews, flags, staged rollout, kill switch), **real signal** (telemetry you trust, a short loop to users), and **a spec written first** (what "good" means, agreed before building; the layer teams skip).
+Only the next level. For 5x: CI on every agent branch, a preview per change, small PRs, review from evidence. For 10x: evals, visual and contract tests, flags with staged rollout, written success criteria. For 100x: thresholds and kill dates set first, weekly decisions, kills as routine.
+
+For each check, say what enforces it. A rule that someone must remember is not a check: name the script or gate that blocks. Then ask whether real results flow back into the tests. If live runs never become test cases, the checks go stale. Name concrete checks from four layers: **automated rejection** (tests, evals, visual diffs, budgets), **safe exposure** (previews, flags, staged rollout, kill switch), **real signal** (telemetry you trust, a short loop to users), and **a spec written first** (what "good" means, agreed before building; the layer teams skip).
 
 ## 6. Sort the backlog
 
@@ -81,7 +83,7 @@ Steps that exist because building was slow, features nobody would miss, decision
 | Revert rate | Verification | First warning when a zero outruns its checks. If it climbs, go back a level. Read it beside the self-merge and merged-before-CI shares. |
 | Shelve rate | Decisions | Changes built behind a switch and never turned on. Off-switches keep revert rate at zero. |
 | Output bisect | Output | Score the output at each accepted change. A slow slide hides in a flat revert rate. |
-| Output rejection | Output | Red-team kills, customer rejects, eval failures. Clean code can ship wrong answers. |
+| Output rejection | Output | Red-team kills, customer rejects, eval failures. Clean code can ship wrong answers. Set a threshold and a date to hit it. |
 | Evidence to decision | Decisions | Days from result to call. |
 | Kills on time | Decisions | Share of experiments past their threshold that were killed by the kill date. |
 
